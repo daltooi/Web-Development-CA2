@@ -30,9 +30,9 @@ Additional Requirements for Physical Attendees Registration Form
 
             <div class="form-input">
                 <label>Photo: </label>
-                <input type="file">
+                <input type="file" id="photo" name="photo" for="photo" onchange="loadPhoto()">
             </div>
-
+            <img id="photoPreview" src="">
             <div class="form-input">
                 <label>Dietry Requirements: </label>
                 <select name="dietryRequirements">
@@ -63,7 +63,15 @@ Additional Requirements for Physical Attendees Registration Form
         </form>
 
     </div>
+<script>
+function loadPhoto() 
+    {
+        input = document.getElementById("photo");
+        photoName = "./images/" + input.files[0].name
+        document.getElementById("photoPreview").src = photoName;
 
+    }
+</script>
 </body>
 
 </html>
