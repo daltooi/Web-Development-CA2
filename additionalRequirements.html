@@ -23,14 +23,17 @@ Additional Requirements for Physical Attendees Registration Form
 
         <form action="review.html" method="get">
 
+
+
+
             <div class="form-input">
                 <label>Passport Number: </label>
                 <input type="text">
             </div>
 
             <div class="form-input">
-                <label>Photo: </label>
-                <input type="file">
+                <label for="photo">Photo: </label>
+                <input type="file" id="photo" name="photo" for="photo" onchange="loadPhoto()">
             </div>
 
             <div class="form-input">
@@ -51,13 +54,17 @@ Additional Requirements for Physical Attendees Registration Form
 
             <div class="form-input">
                 <label>Badge color: </label>
-                <input type ="color">
+                <input type="color">
             </div>
 
+            <script>
+                function loadPhoto() {
+                    input = document.getElementById("photo");
+                    photoName = "./images/" + input.files[0].name
+                    document.getElementById("photoPreview").src = photoName;
 
-
-
-
+                }
+            </script>
 
             <input id="submit" type="submit" value="Continue">
         </form>
