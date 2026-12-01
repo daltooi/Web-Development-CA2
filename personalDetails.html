@@ -15,36 +15,46 @@
             <span>1</span>
         </div>
         <h1>Personal Information Registration</h1>
+<<<<<<< Updated upstream
         <form action="attendance.html" method="get">
 
+=======
+        <form action="personalDetails.html" method="get" onsubmit = "return isFormValid()">
+>>>>>>> Stashed changes
             <div class="form-input">
                 <label>Forename:</label>
                 <input type="text" name="forename">
+                <label id = "forenameErrorMessage"></label>
             </div>
 
             <div class="form-input">
                 <label>Surname:</label>
                 <input type="text" name="surname">
+                <label id = "surnameErrorMessage"></label>
             </div>
 
             <div class="form-input">
                 <label>Email address:</label>
                 <input type="text" name="email">
+                <label id = "emailErrorMessage"></label>
             </div>
 
             <div class="form-input">
                 <label>Telephone Number:</label>
                 <input type="text" name="phone" id="phone">
+                <label id = "phoneErrorMessage"></label>
             </div>
 
             <div class="form-input">
                 <label>Date of birth</label>
                 <input type="text" name="dob" id="dob">
+                <label id = "DOBErrorMessage"></label>
             </div>
 
             <div class="form-input">
                 <label>Personal or portfolio website:</label>
                 <input type="text" name="portfolio" id="portfolio">
+                <label id = "portfolioErrorMessage"></label>
             </div>
 
             <div class="form-input">
@@ -249,12 +259,129 @@
                     <option value="zm">Zambia</option>
                     <option value="zw">Zimbabwe</option>
                 </select>
+                <label id = "countryErrorMessage"></label>
             </div>
 
+<<<<<<< Updated upstream
             <input id="submit" type="submit" value="Continue">
 
+=======
+            <input class="centrealign" id="submit" type="submit" value="Continue">
+>>>>>>> Stashed changes
         </form>
     </div>
+    <script>
+
+        function isForenameValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("forename").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please enter your forename."
+            }
+
+            document.getElementById("forenameErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isSurnameValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("surname").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please enter your surname."
+            }
+
+            document.getElementById("surnameErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isEmailValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("email").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please enter an email."
+            }
+
+            document.getElementById("emailErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isPhoneValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("phone").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please enter your phone number."
+            }
+
+            document.getElementById("phoneErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isDOBValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("dob").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please enter your date of birth."
+            }
+
+            document.getElementById("DOBErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        // This field is optional... only url needs to be checked.
+        function isPortfolioValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("dob").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please enter your date of birth."
+            }
+
+            document.getElementById("portfolioErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isCountryValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("country").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please select a country."
+            }
+
+            document.getElementById("countryErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isFormValid() {
+            let forenameIsValid = isForenameValid()
+            let surnameIsValid = isSurnameValid()
+            let emailIsValid = isEmailValid()
+            let phoneIsValid = isPhoneValid()
+            let dobIsValid = isDOBValid()
+            //let portfolioIsValid = isPortfolioValid()
+            let nationalityIsValid = isNationalityValid()
+
+            if (forenameIsValid && surnameIsValid && emailIsValid && phoneIsValid && dobIsValid && nationalityIsValid) {
+                return true
+            }
+            else{
+                return false
+            }
+        }
+
+    </script>
 </body>
 
 </html>
