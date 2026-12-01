@@ -23,7 +23,7 @@ Review Details, Declaration and Submission Registration Form
 
         <h1>Review Details, Declaration and Submission Registration</h1>
 
-        <form>
+        <form action="finalForm.html" method="get">
 
             <div class="reviewBox">
 
@@ -200,23 +200,31 @@ Review Details, Declaration and Submission Registration Form
                     <label>I allow additional information about future confrences to be sent to me.</label>
                 </div>
 
-                <button id="dialogButton">Submit</button>
+                <button id="dialogButton" type="button">Submit</button>
 
                 <dialog id="dialog">
-                    <h2>Submit form?</h2>
+                    <h2>Submit Form?</h2>
                     <div>
-                        <button id="submit">Submit</button>
-                        <button id="return">Return</button>
+                        <button id="submit" type="submit">Submit</button>
+                        <button id="exit" type="button">Return</button>
                     </div>
                 </dialog>
 
                 <script>
-                    const dialog = document.GetElementById("dialog")
-                    const dialogButton = document.GetElementById("dialogButton")
+                    const dialog = document.getElementById("dialog")
+                    const dialogButton = document.getElementById("dialogButton")
+                    const submit = document.getElementById("submit")
+                    const exit = document.getElementById("exit")
 
                     dialogButton.addEventListener("click", () => {
                         dialog.showModal();
                     });
+
+                    exit.addEventListener("click", () => {
+                        dialog.close();
+                    });
+
+
                 </script>
 
             </div>
