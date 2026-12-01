@@ -4,6 +4,10 @@ body {
   color: #ffffff;
 }
 
+body.reviewPage {
+    color:#ffffff
+}
+
 .form-input {
     display:flex;
     flex-direction:row;
@@ -17,13 +21,14 @@ body {
     flex: 0 0 140px;
 }
 
+
 .form-input input,
 .form-input textarea {
     display:flex;
     flex-direction:row;
     flex: 1 1 100%;
     margin-bottom:5px;
-    background-color: rgb(250, 250, 250);
+    background-color: rgb(255, 255, 255);
 }
 
 .form-input input[type="file"] {
@@ -39,12 +44,10 @@ body {
 /*Mobile screen dimensions */
 @media screen and (max-width: 500px)
 {
-    .form-input
-    {
+    .form-input {
         flex-direction:column;
     }
-    .form-input label
-    {
+    .form-input label {
         flex: 1;
     }
 }
@@ -97,10 +100,28 @@ h1 {
     height : 20px;
 }
 
-.centrealign {
-    display:flex;
-    margin: auto;
+
+
+/* review */
+
+.reviewBox {
+    margin-bottom: 80px;
+    background-color: #434242;
+    padding:12px;
+    border-radius: 5px;
+    color: #98c5ff;
 }
+
+.reviewFinish {
+    background-color: #3064c4;
+    padding: 10px;
+}
+
+.reviewFinish input {
+    margin-bottom: 20px;
+    
+}
+
 
 /*
 Source - https://stackoverflow.com/a/69395781
@@ -161,18 +182,4 @@ Retrieved 2026-11-18, License - CC BY-SA 4.0
 }
 
 
-/* formOne */
-
-/* formTwo */
-
-
-/* formThree */
- #photoPreview {
-    display:flex;
-    margin: auto;
-    max-width: 200px;
-    max-height: 200px;
-}
-
-/* formFour */
 
