@@ -31,27 +31,27 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="form-input">
                     <label>Forename:</label>
-                    <input type="text" name="forename">
+                    <input type="text" name="forename" readonly>
                 </div>
                 <div class="form-input">
                     <label>Surname:</label>
-                    <input type="text" name="surname">
+                    <input type="text" name="surname" readonly>
                 </div>
                 <div class="form-input">
                     <label>Email address:</label>
-                    <input type="text" name="email">
+                    <input type="text" name="email" readonly>
                 </div>
                 <div class="form-input">
                     <label>Telephone Number:</label>
-                    <input type="text" name="phone" id="phone">
+                    <input type="text" name="phone" id="phone" readonly>
                 </div>
                 <div class="form-input">
                     <label>Date of birth</label>
-                    <input type="text" name="dob" id="dob">
+                    <input type="text" name="dob" id="dob" readonly>
                 </div>
                 <div class="form-input">
                     <label>Personal or portfolio website:</label>
-                    <input type="text" name="portfolio" id="portfolio">
+                    <input type="text" name="portfolio" id="portfolio" readonly>
                 </div>
 
                 <div class="form-input">
@@ -81,12 +81,12 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="form-input">
                     <label>Arrival Date: </label>
-                    <input type="text" name="arrivalDate">
+                    <input type="text" name="arrivalDate" readonly>
                 </div>
 
                 <div class="form-input">
                     <label>Preferred Arrival Time: </label>
-                    <input type="text" name="arrivalTime">
+                    <input type="text" name="arrivalTime" readonly>
                 </div>
 
                 <div class="form-input">
@@ -156,7 +156,7 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="form-input">
                     <label for="photo">Photo: </label>
-                    <input type="file" id="photo" name="photo" for="photo" onchange="loadPhoto()">
+                    <input type="file" id="photo" name="photo" for="photo" onchange="loadPhoto()" readonly>
                 </div>
                 <img id="photoPreview" src="">
 
@@ -173,12 +173,12 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="form-input">
                     <label>Accessibility Requirements: </label>
-                    <input type="text">
+                    <input type="text" readonly>
                 </div>
 
                 <div class="form-input">
                     <label>Badge color: </label>
-                    <input type="color">
+                    <input type="color" readonly>
                 </div>
 
             </div>
@@ -211,6 +211,7 @@ Review Details, Declaration and Submission Registration Form
                 </dialog>
 
                 <script>
+                    //dialog
                     const dialog = document.getElementById("dialog")
                     const dialogButton = document.getElementById("dialogButton")
                     const submit = document.getElementById("submit")
@@ -223,6 +224,14 @@ Review Details, Declaration and Submission Registration Form
                     exit.addEventListener("click", () => {
                         dialog.close();
                     });
+
+
+                    //fill review textboxes
+                    const params = new URLSearchParams(window.location.search)
+
+                    const forename = document.getElementById("forename")
+                    forename.value = params.get("forename")
+
 
 
                 </script>
