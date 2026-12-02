@@ -22,35 +22,34 @@ Attendance Registration Form
 
         <h1>Attendance Registration</h1>
 
-        <form action="additionalRequirements.html" method="get">
+        <form action="additionalRequirements.html" method="get" onsubmit = "return isFormValid()">
 
 
             <div class="form-input">
-
                 <label>Attendance Type</label>
-                <select name="attendenceType">
+                <select name="attendanceType" id="attendance">
                     <option disabled="" selected="">Select Type</option>
                     <option value="physical">Physical</option>
                     <option value="virtual">Virtual</option>
                 </select>
-
+                <label id = "attendanceErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Arrival Date: </label>
-                <input type="text" name="arrivalDate">
+                <input type="text" name="arrivalDate" id="arrivalDate">
+                <label id = "arrivalDateErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Preferred Arrival Time: </label>
-                <input type="text" name="arrivalTime">
+                <input type="text" name="arrivalTime" id="arrivalTime">
+                <label id = "arrivalTimeErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
-
                 <label>Talks:</label>
-
-                <div class="select_container">
+                <div class="select_container" id="talks">
 
 
                     <input type="checkbox" name="talk" value="webdev">
@@ -88,21 +87,102 @@ Attendance Registration Form
 
             </div>
 
-
-
             <div class="form-input">
                 <label>Previous Experience</label>
                 <div class="value-display" id="valueDisplay">0</div>
                 <div class="slider-container">
                     <input type="range" id="rangeSlider" class="slider" min="0" max="10" value="0">
                 </div>
-                <label name="experienceText">Complete Begginer</label>
+                <label name="experienceText">Complete Beginner</label>
+                <label id = "rangeSliderErrorMessage" class="error"></label>
             </div>
 
             <input id="submit" type="submit" value="Continue">
     </div>
     </form>
-    <script>// Get the query string (everything after the ?)
+    <script>
+        
+        function isAttendanceValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("attendance").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please enter your attendance type."
+            }
+
+            document.getElementById("attendanceErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isArrivalTimeValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("arrivalTime").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please enter your arrival time."
+            }
+
+            document.getElementById("arrivalTimeErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isArrivalDateValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("arrivalDate").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please enter your arrival date."
+            }
+
+            document.getElementById("arrivalDateErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+        function isRangeSliderValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("rangeSlider").value < 0 || document.getElementById("rangeSlider").value > 10) {
+                elementIsValid = false
+                errorMessage += "Please enter your previous experience."
+            }
+
+            document.getElementById("rangeSliderErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isTalksValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            const checkboxes = document.querySelectorAll('input[name="talk"]:checked');
+            if (checkboxes.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please select at least one talk."
+            }
+
+            document.getElementById("talksErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function IsFormValid() {
+            let attendanceIsValid = isAttendanceValid()
+            let arrivalTimeIsValid = isArrivalTimeValid()
+            let arrivalDateIsValid = isArrivalDateValid()
+            let rangeSliderIsValid = isRangeSliderValid()
+            let talksIsValid = isTalksValid()
+
+            if (attendanceIsValid && arrivalTimeIsValid && arrivalDateIsValid && rangeSliderIsValid && talksIsValid) {
+                return true
+            }
+            else {
+                return false
+            }
+        }
+
+
         let params = new URLSearchParams(document.location.search);
 
         // JavaScript to dynamically update the displayed value
