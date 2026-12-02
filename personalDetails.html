@@ -17,7 +17,7 @@
         <h1>Personal Information Registration</h1>
 
 
-        <form action="attendance.html" method="get" onsubmit = "return isFormValid()">
+        <form action="attendance.html" method="get" novalidate onsubmit = "return isFormValid()">
 
             <div class="form-input">
                 <label>Forename:</label>
@@ -39,13 +39,13 @@
 
             <div class="form-input">
                 <label>Telephone Number:</label>
-                <input type="text" name="phone" id="phone">
+                <input type="tel" name="phone" id="phone">
                 <label id = "phoneErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Date of birth</label>
-                <input type="date" name="dob" id="dob">
+                <input type="date" name="dob" id="dob" min="1900-01-01" max="2008-12-02">
                 <label id = "DOBErrorMessage" class="error"></label>
             </div>
 
@@ -57,7 +57,7 @@
 
             <div class="form-input">
                 <label>Nationality: </label>
-                <select name="nationality" id="nationality" >
+                <select name="nationality" id="nationality">
                     <option disabled="" selected="" value="">Select Country</option>
                     <option value="af">Afghanistan</option>
                     <option value="al">Albania</option>
@@ -270,9 +270,13 @@
             let elementIsValid = true
             let errorMessage = ""
 
-            if (document.getElementById("forename").value.length === 0) {
+            if (document.getElementById("forename").value.length < 2) {
                 elementIsValid = false
                 errorMessage += "Please enter your forename."
+            }
+            if (!document.getElementById("forename").value.match(/^[a-zA-Z]+$/)) {
+                elementIsValid = false
+                errorMessage += "Please enter a valid forename."
             }
 
             document.getElementById("forenameErrorMessage").innerHTML = errorMessage
@@ -283,9 +287,13 @@
             let elementIsValid = true
             let errorMessage = ""
 
-            if (document.getElementById("surname").value.length === 0) {
+            if (document.getElementById("surname").value.length < 2) {
                 elementIsValid = false
                 errorMessage += "Please enter your surname."
+            }
+            if (!document.getElementById("surname").value.match(/^[a-zA-Z]+$/)) {
+                elementIsValid = false
+                errorMessage += "Please enter a valid surname."
             }
 
             document.getElementById("surnameErrorMessage").innerHTML = errorMessage
@@ -300,6 +308,11 @@
                 elementIsValid = false
                 errorMessage += "Please enter an email."
             }
+            if (!document.getElementById("email").value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/))
+            {
+                elementIsValid = false
+                errorMessage += "Please enter a valid email."
+            }
 
             document.getElementById("emailErrorMessage").innerHTML = errorMessage
             return elementIsValid
@@ -312,6 +325,10 @@
             if (document.getElementById("phone").value.length === 0) {
                 elementIsValid = false
                 errorMessage += "Please enter your phone number."
+            }
+            if (!document.getElementById("phone").value.match(/^08\d{8}$/)) {
+                elementIsValid = false
+                errorMessage += "Please enter a valid phone number."
             }
 
             document.getElementById("phoneErrorMessage").innerHTML = errorMessage
@@ -326,6 +343,10 @@
                 elementIsValid = false
                 errorMessage += "Please enter your date of birth."
             }
+            if (!document.getElementById("dob").value.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                elementIsValid = false
+                errorMessage += "Please enter a valid date of birth."
+            }
 
             document.getElementById("DOBErrorMessage").innerHTML = errorMessage
             return elementIsValid
@@ -337,8 +358,11 @@
             let errorMessage = ""
 
             if (document.getElementById("portfolio").value.length === 0) {
+                elementIsValid = true
+            }
+            else if (!document.getElementById("portfolio").value.match(/^(https?:\/\/)?([\w-]+(\.[\w-]+)+)([\w.,@?^=%&:/~+#-]*[\w@?^=%&/~+#-])?$/)) {
                 elementIsValid = false
-                errorMessage += "Please enter a portfolio."
+                errorMessage += "Please enter a valid portfolio."
             }
 
             document.getElementById("portfolioErrorMessage").innerHTML = errorMessage
@@ -374,6 +398,14 @@
                 return false
             }
         }
+
+        forename.addEventListener("input", isForenameValid)
+        surname.addEventListener("input", isSurnameValid)
+        email.addEventListener("input", isEmailValid)
+        phone.addEventListener("input", isPhoneValid)
+        dob.addEventListener("input", isDOBValid)
+        portfolio.addEventListener("input", isPortfolioValid)
+        nationality.addEventListener("input", isNationalityValid)
 
     </script>
 </body>
