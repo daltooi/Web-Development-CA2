@@ -22,7 +22,7 @@ Attendance Registration Form
 
         <h1>Attendance Registration</h1>
 
-        <form action="additionalRequirements.html" method="get" onsubmit="return isFormValid()">
+        <form action="additionalRequirements.html" method="get" novalidate onsubmit="return isFormValid()">
 
 
             <div class="form-input">
@@ -43,7 +43,7 @@ Attendance Registration Form
 
             <div class="form-input">
                 <label>Preferred Arrival Time: </label>
-                <input type="time" name="arrivalTime" id="arrivalTime">
+                <input type="time" name="arrivalTime" id="arrivalTime" min="09:00" max="18:30">
                 <label id="arrivalTimeErrorMessage" class="error"></label>
             </div>
 
@@ -94,7 +94,7 @@ Attendance Registration Form
                 <div class="slider-container">
                     <input type="range" id="experience" name="experience" class="slider" min="0" max="10" value="0">
                 </div>
-                <label name="experienceText">Complete Beginner</label>
+                <label name="experienceText" id="textDisplay">Complete Beginner</label>
                 <label id="experienceErrorMessage" class="error"></label>
             </div>
 
@@ -111,12 +111,12 @@ Attendance Registration Form
         </form>
     </div>
     <script>
-
+        // error checking functions 
         function isAttendanceValid() {
             let elementIsValid = true
             let errorMessage = ""
 
-            if (document.getElementById("attendance").value.length === 11) {
+            if (document.getElementById("attendance").value === "Select Type") {
                 elementIsValid = false
                 errorMessage += "Please enter your attendance type."
             }
@@ -205,14 +205,34 @@ Attendance Registration Form
         document.getElementById("hidden-nationality").value = params.get("nationality") || "";
 
 
-        // JavaScript to dynamically update the displayed value
+        // range slider code
         const rangeSlider = document.getElementById("experience");
         const valueDisplay = document.getElementById("valueDisplay");
 
-        // Update display as the range slider value changes
         rangeSlider.addEventListener("input", () => {
             valueDisplay.textContent = rangeSlider.value;
         });
+        textDisplay = document.getElementById("textDisplay");
+        rangeSlider.addEventListener("input", () => {
+            const value = rangeSlider.value;
+            if (value == 0) {
+                textDisplay.textContent = "Complete Beginner";
+            } else if (value >= 1 && value <= 3) {
+                textDisplay.textContent = "Beginner";
+            } else if (value >= 4 && value <= 6) {
+                textDisplay.textContent = "Intermediate";
+            } else if (value >= 7 && value <= 9) {
+                textDisplay.textContent = "Advanced";
+            } else if (value == 10) {
+                textDisplay.textContent = "Expert";
+            }
+        });
+
+        attendance.addEventListener("input", isAttendanceValid)
+        arrivalTime.addEventListener("input", isArrivalTimeValid)
+        arrivalDate.addEventListener("input", isArrivalDateValid)
+        experience.addEventListener("input", isExperienceValid)
+        talks.addEventListener("input", isTalksValid)
 
     </script>
 </body>
