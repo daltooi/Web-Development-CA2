@@ -22,7 +22,7 @@ Attendance Registration Form
 
         <h1>Attendance Registration</h1>
 
-        <form action="additionalRequirements.html" method="get" onsubmit = "return isFormValid()">
+        <form action="additionalRequirements.html" method="get" onsubmit="return isFormValid()">
 
 
             <div class="form-input">
@@ -32,19 +32,19 @@ Attendance Registration Form
                     <option value="physical">Physical</option>
                     <option value="virtual">Virtual</option>
                 </select>
-                <label id = "attendanceErrorMessage" class="error"></label>
+                <label id="attendanceErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Arrival Date: </label>
                 <input type="text" name="arrivalDate" id="arrivalDate">
-                <label id = "arrivalDateErrorMessage" class="error"></label>
+                <label id="arrivalDateErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Preferred Arrival Time: </label>
                 <input type="text" name="arrivalTime" id="arrivalTime">
-                <label id = "arrivalTimeErrorMessage" class="error"></label>
+                <label id="arrivalTimeErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
@@ -94,14 +94,23 @@ Attendance Registration Form
                     <input type="range" id="rangeSlider" class="slider" min="0" max="10" value="0">
                 </div>
                 <label name="experienceText">Complete Beginner</label>
-                <label id = "rangeSliderErrorMessage" class="error"></label>
+                <label id="rangeSliderErrorMessage" class="error"></label>
             </div>
 
             <input id="submit" type="submit" value="Continue">
     </div>
+
+    <input type="hidden" name="forename" id="hidden-forename">
+    <input type="hidden" name="surname" id="hidden-surname">
+    <input type="hidden" name="email" id="hidden-email">
+    <input type="hidden" name="phone" id="hidden-phone">
+    <input type="hidden" name="dob" id="hidden-dob">
+    <input type="hidden" name="portfolio" id="hidden-portfolio">
+    <input type="hidden" name="nationality" id="hidden-nationality">
+
     </form>
     <script>
-        
+
         function isAttendanceValid() {
             let elementIsValid = true
             let errorMessage = ""
