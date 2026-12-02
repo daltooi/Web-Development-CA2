@@ -131,6 +131,11 @@ h1 {
     background-color: rgba(138, 138, 138, 0.5);
 }
 
+/* error messages */
+
+.error {
+    color: #ff6565;
+}
 
 /*
 Source - https://stackoverflow.com/a/69395781

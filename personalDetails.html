@@ -15,52 +15,50 @@
             <span>1</span>
         </div>
         <h1>Personal Information Registration</h1>
-<<<<<<< Updated upstream
-        <form action="attendance.html" method="get">
 
-=======
-        <form action="personalDetails.html" method="get" onsubmit = "return isFormValid()">
->>>>>>> Stashed changes
+
+        <form action="attendance.html" method="get" onsubmit = "return isFormValid()">
+
             <div class="form-input">
                 <label>Forename:</label>
-                <input type="text" name="forename">
-                <label id = "forenameErrorMessage"></label>
+                <input type="text" name="forename" id="forename">
+                <label id = "forenameErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Surname:</label>
-                <input type="text" name="surname">
-                <label id = "surnameErrorMessage"></label>
+                <input type="text" name="surname" id="surname">
+                <label id = "surnameErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Email address:</label>
-                <input type="text" name="email">
-                <label id = "emailErrorMessage"></label>
+                <input type="text" name="email" id="email">
+                <label id = "emailErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Telephone Number:</label>
                 <input type="text" name="phone" id="phone">
-                <label id = "phoneErrorMessage"></label>
+                <label id = "phoneErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Date of birth</label>
                 <input type="text" name="dob" id="dob">
-                <label id = "DOBErrorMessage"></label>
+                <label id = "DOBErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Personal or portfolio website:</label>
                 <input type="text" name="portfolio" id="portfolio">
-                <label id = "portfolioErrorMessage"></label>
+                <label id = "portfolioErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Nationality: </label>
-                <select name="country">
-                    <option disabled="" selected="">Select Country</option>
+                <select name="nationality" id="nationality" >
+                    <option disabled="" selected="" value="">Select Country</option>
                     <option value="af">Afghanistan</option>
                     <option value="al">Albania</option>
                     <option value="dz">Algeria</option>
@@ -259,15 +257,11 @@
                     <option value="zm">Zambia</option>
                     <option value="zw">Zimbabwe</option>
                 </select>
-                <label id = "countryErrorMessage"></label>
+                <label id = "nationalityErrorMessage" class="error"></label>
             </div>
 
-<<<<<<< Updated upstream
-            <input id="submit" type="submit" value="Continue">
-
-=======
             <input class="centrealign" id="submit" type="submit" value="Continue">
->>>>>>> Stashed changes
+
         </form>
     </div>
     <script>
@@ -342,25 +336,25 @@
             let elementIsValid = true
             let errorMessage = ""
 
-            if (document.getElementById("dob").value.length === 0) {
+            if (document.getElementById("portfolio").value.length === 0) {
                 elementIsValid = false
-                errorMessage += "Please enter your date of birth."
+                errorMessage += "Please enter a portfolio."
             }
 
             document.getElementById("portfolioErrorMessage").innerHTML = errorMessage
             return elementIsValid
         }
 
-        function isCountryValid() {
+        function isNationalityValid() {
             let elementIsValid = true
             let errorMessage = ""
 
-            if (document.getElementById("country").value.length === 0) {
+            if (document.getElementById("nationality").value.length === 0) {
                 elementIsValid = false
                 errorMessage += "Please select a country."
             }
 
-            document.getElementById("countryErrorMessage").innerHTML = errorMessage
+            document.getElementById("nationalityErrorMessage").innerHTML = errorMessage
             return elementIsValid
         }
 
@@ -370,10 +364,10 @@
             let emailIsValid = isEmailValid()
             let phoneIsValid = isPhoneValid()
             let dobIsValid = isDOBValid()
-            //let portfolioIsValid = isPortfolioValid()
+            let portfolioIsValid = isPortfolioValid()
             let nationalityIsValid = isNationalityValid()
 
-            if (forenameIsValid && surnameIsValid && emailIsValid && phoneIsValid && dobIsValid && nationalityIsValid) {
+            if (forenameIsValid && surnameIsValid && emailIsValid && phoneIsValid && dobIsValid && nationalityIsValid && portfolioIsValid) {
                 return true
             }
             else{
@@ -383,7 +377,5 @@
 
     </script>
 </body>
-
-</html>
 
 </html>
