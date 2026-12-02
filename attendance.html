@@ -94,7 +94,7 @@ Attendance Registration Form
                 <div class="slider-container">
                     <input type="range" id="experience" name="experience" class="slider" min="0" max="10" value="0">
                 </div>
-                <label name="experienceText" id="textDisplay">Complete Beginner</label>
+                <label name="experienceText" id="textDisplay">None</label>
                 <label id="experienceErrorMessage" class="error"></label>
             </div>
 
@@ -155,7 +155,7 @@ Attendance Registration Form
             let elementIsValid = true
             let errorMessage = ""
 
-            if (document.getElementById("experience").value === 0) {
+            if (textDisplay.value === "None") {
                 elementIsValid = false
                 errorMessage += "Please enter your previous experience."
             }
@@ -217,8 +217,8 @@ Attendance Registration Form
         rangeSlider.addEventListener("input", () => {
             const value = rangeSlider.value;
             if (value == 0) {
-                textDisplay.textContent = "Complete Beginner";
-            } else if (value >= 1 && value <= 3) {
+                textDisplay.textContent = "None";
+            } else if (value == 1 && value <= 3) {
                 textDisplay.textContent = "Beginner";
             } else if (value >= 4 && value <= 6) {
                 textDisplay.textContent = "Intermediate";
