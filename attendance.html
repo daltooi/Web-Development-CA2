@@ -37,13 +37,13 @@ Attendance Registration Form
 
             <div class="form-input">
                 <label>Arrival Date: </label>
-                <input type="text" name="arrivalDate" id="arrivalDate">
+                <input type="date" name="arrivalDate" id="arrivalDate">
                 <label id="arrivalDateErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Preferred Arrival Time: </label>
-                <input type="text" name="arrivalTime" id="arrivalTime">
+                <input type="time" name="arrivalTime" id="arrivalTime">
                 <label id="arrivalTimeErrorMessage" class="error"></label>
             </div>
 
@@ -84,6 +84,7 @@ Attendance Registration Form
                     <label>Internet of Things:</label>
 
                 </div>
+                <label id="talksErrorMessage" class="error"></label>
 
             </div>
 
@@ -91,31 +92,31 @@ Attendance Registration Form
                 <label>Previous Experience</label>
                 <div class="value-display" id="valueDisplay">0</div>
                 <div class="slider-container">
-                    <input type="range" id="rangeSlider" class="slider" min="0" max="10" value="0">
+                    <input type="range" id="experience" name="experience" class="slider" min="0" max="10" value="0">
                 </div>
                 <label name="experienceText">Complete Beginner</label>
-                <label id="rangeSliderErrorMessage" class="error"></label>
+                <label id="experienceErrorMessage" class="error"></label>
             </div>
 
             <input id="submit" type="submit" value="Continue">
+
+            <input type="hidden" name="forename" id="hidden-forename">
+            <input type="hidden" name="surname" id="hidden-surname">
+            <input type="hidden" name="email" id="hidden-email">
+            <input type="hidden" name="phone" id="hidden-phone">
+            <input type="hidden" name="dob" id="hidden-dob">
+            <input type="hidden" name="portfolio" id="hidden-portfolio">
+            <input type="hidden" name="nationality" id="hidden-nationality">
+
+        </form>
     </div>
-
-    <input type="hidden" name="forename" id="hidden-forename">
-    <input type="hidden" name="surname" id="hidden-surname">
-    <input type="hidden" name="email" id="hidden-email">
-    <input type="hidden" name="phone" id="hidden-phone">
-    <input type="hidden" name="dob" id="hidden-dob">
-    <input type="hidden" name="portfolio" id="hidden-portfolio">
-    <input type="hidden" name="nationality" id="hidden-nationality">
-
-    </form>
     <script>
 
         function isAttendanceValid() {
             let elementIsValid = true
             let errorMessage = ""
 
-            if (document.getElementById("attendance").value.length === 0) {
+            if (document.getElementById("attendance").value.length === 11) {
                 elementIsValid = false
                 errorMessage += "Please enter your attendance type."
             }
@@ -149,16 +150,16 @@ Attendance Registration Form
             document.getElementById("arrivalDateErrorMessage").innerHTML = errorMessage
             return elementIsValid
         }
-        function isRangeSliderValid() {
+        function isExperienceValid() {
             let elementIsValid = true
             let errorMessage = ""
 
-            if (document.getElementById("rangeSlider").value < 0 || document.getElementById("rangeSlider").value > 10) {
+            if (document.getElementById("experience").value === 0) {
                 elementIsValid = false
                 errorMessage += "Please enter your previous experience."
             }
 
-            document.getElementById("rangeSliderErrorMessage").innerHTML = errorMessage
+            document.getElementById("experienceErrorMessage").innerHTML = errorMessage
             return elementIsValid
         }
 
@@ -176,14 +177,14 @@ Attendance Registration Form
             return elementIsValid
         }
 
-        function IsFormValid() {
+        function isFormValid() {
             let attendanceIsValid = isAttendanceValid()
             let arrivalTimeIsValid = isArrivalTimeValid()
             let arrivalDateIsValid = isArrivalDateValid()
-            let rangeSliderIsValid = isRangeSliderValid()
+            let experienceIsValid = isExperienceValid()
             let talksIsValid = isTalksValid()
 
-            if (attendanceIsValid && arrivalTimeIsValid && arrivalDateIsValid && rangeSliderIsValid && talksIsValid) {
+            if (attendanceIsValid && arrivalTimeIsValid && arrivalDateIsValid && experienceIsValid && talksIsValid) {
                 return true
             }
             else {
@@ -195,7 +196,7 @@ Attendance Registration Form
         let params = new URLSearchParams(document.location.search);
 
         // JavaScript to dynamically update the displayed value
-        const rangeSlider = document.getElementById("rangeSlider");
+        const rangeSlider = document.getElementById("experience");
         const valueDisplay = document.getElementById("valueDisplay");
 
         // Update display as the range slider value changes
