@@ -28,7 +28,7 @@ Additional Requirements for Physical Attendees Registration Form
 
             <div class="form-input">
                 <label>Passport Number: </label>
-                <input type="text">
+                <input type="text" name="passport" id="passort">
             </div>
 
             <div class="form-input">
@@ -49,12 +49,17 @@ Additional Requirements for Physical Attendees Registration Form
 
             <div class="form-input">
                 <label>Accessibility Requirements: </label>
-                <input type="text">
+                <input type="text" name="accessReq" id="accessReq">
+            </div>
+
+            <div class="form-input">
+                <label>Additional Comments: </label>
+                <input type="textarea" name="addComments" id="addComments">
             </div>
 
             <div class="form-input">
                 <label>Badge color: </label>
-                <input type="color">
+                <input type="color" name="badgeColor" id="idColor">
             </div>
 
             <script>
@@ -67,6 +72,13 @@ Additional Requirements for Physical Attendees Registration Form
             </script>
 
             <input id="submit" type="submit" value="Continue">
+
+
+            <input type="hidden" name="attendenceType" id="hidden-attendenceType">
+            <input type="hidden" name="arrivalDate" id="hidden-arrivalDate">
+            <input type="hidden" name="arrivalTime" id="hidden-arrivalTime">
+            <input type="hidden" name="experience" id="hidden-experience">
+
         </form>
 
     </div>
@@ -79,6 +91,27 @@ Additional Requirements for Physical Attendees Registration Form
             document.getElementById("photoPreview").src = photoName;
 
         }
+
+        let params = new URLSearchParams(document.location.search)
+
+        document.getElementById("hidden-attendanceType").value = params.get("attendanceType") || "";
+        document.getElementById("hidden-arrivalDate").value = params.get("arrivalDate") || "";
+        document.getElementById("hidden-arrivalTime").value = params.get("arrivalTime") || "";
+        document.getElementById("hidden-experience").value = params.get("experience") || "";
+
+
+        // loop through all selected (checked) talks and create a hidden input for each to pass on
+        let form = document.querySelector("form");
+        let selectedTalks = params.getAll("talk");
+        
+        selectedTalks.forEach(talk => {
+            let hiddenInput = document.createElement("input");
+            hiddenInput.type = "hidden";
+            hiddenInput.name = "talk";
+            hiddenInput.value = talk;
+            form.appendChild(hiddenInput);
+        });
+
     </script>
 </body>
 

@@ -210,41 +210,42 @@ Review Details, Declaration and Submission Registration Form
                     </div>
                 </dialog>
 
-                <script>
-                    //dialog
-                    const dialog = document.getElementById("dialog")
-                    const dialogButton = document.getElementById("dialogButton")
-                    const submit = document.getElementById("submit")
-                    const exit = document.getElementById("exit")
-
-                    dialogButton.addEventListener("click", () => {
-                        dialog.showModal();
-                    });
-
-                    exit.addEventListener("click", () => {
-                        dialog.close();
-                    });
-
-
-                    //fill review textboxes
-                    const params = new URLSearchParams(window.location.search)
-
-                    const forename = document.getElementById("forename")
-                    forename.value = params.get("forename")
-
-
-
-                </script>
 
             </div>
-
-
         </form>
-
-
     </div>
 
-    </form>
+    <script>
+        //dialog
+        const dialog = document.getElementById("dialog")
+        const dialogButton = document.getElementById("dialogButton")
+        const submit = document.getElementById("submit")
+        const exit = document.getElementById("exit")
+
+        dialogButton.addEventListener("click", () => {
+            dialog.showModal();
+        });
+
+        exit.addEventListener("click", () => {
+            dialog.close();
+        });
+
+
+        //fill review textboxes
+        const params = new URLSearchParams(window.location.search)
+
+        const forename = document.getElementById("forename")
+        forename.value = params.get("forename")
+
+        params.forEach((value, key) => {
+            
+        })
+
+        
+
+
+    </script>
+
 </body>
 
 </html>
