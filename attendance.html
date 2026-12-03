@@ -92,9 +92,9 @@ Attendance Registration Form
                 <label>Previous Experience</label>
                 <div class="value-display" id="valueDisplay">0</div>
                 <div class="slider-container">
-                    <input type="range" id="experience" name="experience" class="slider" min="0" max="10" value="0">
+                    <input type="range" id="experience" name="experience" class="slider" min="-1" max="10" value="-1">
                 </div>
-                <label name="experienceText" id="textDisplay">None</label>
+                <label name="experienceText" id="textDisplay"></label>
                 <label id="experienceErrorMessage" class="error"></label>
             </div>
 
@@ -148,6 +148,10 @@ Attendance Registration Form
                 errorMessage += "Please enter your arrival date."
             }
 
+            if (!document.getElementById("arrivalDate").value.match(/^\d{4}-\d{2}-\d{2}$/)) {
+                elementIsValid = false
+                errorMessage += "Please enter a valid arrival date."
+            }
             document.getElementById("arrivalDateErrorMessage").innerHTML = errorMessage
             return elementIsValid
         }
@@ -155,7 +159,7 @@ Attendance Registration Form
             let elementIsValid = true
             let errorMessage = ""
 
-            if (textDisplay.value === "None") {
+            if (document.getElementById("experience").value === "-1") {
                 elementIsValid = false
                 errorMessage += "Please enter your previous experience."
             }
@@ -193,7 +197,7 @@ Attendance Registration Form
             }
         }
 
-        
+
         let params = new URLSearchParams(document.location.search);
         //set personal details data
         document.getElementById("hidden-forename").value = params.get("forename") || "";
@@ -210,12 +214,17 @@ Attendance Registration Form
         const valueDisplay = document.getElementById("valueDisplay");
 
         rangeSlider.addEventListener("input", () => {
+
             valueDisplay.textContent = rangeSlider.value;
+
         });
+
         textDisplay = document.getElementById("textDisplay");
         rangeSlider.addEventListener("input", () => {
             const value = rangeSlider.value;
-            if (value == 0) {
+            if (value == -1) {
+                textDisplay.textContent = "Select a value";
+            } else if (value == 0) {
                 textDisplay.textContent = "None";
             } else if (value == 1 && value <= 3) {
                 textDisplay.textContent = "Beginner";
