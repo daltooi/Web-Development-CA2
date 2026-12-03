@@ -31,7 +31,7 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="form-input">
                     <label>Forename:</label>
-                    <input type="text" name="forename" readonly>
+                    <input type="text" name="forename" id="forename" readonly>
                 </div>
                 <div class="form-input">
                     <label>Surname:</label>
@@ -234,12 +234,20 @@ Review Details, Declaration and Submission Registration Form
         //fill review textboxes
         const params = new URLSearchParams(window.location.search)
 
-        const forename = document.getElementById("forename")
-        forename.value = params.get("forename")
+        const forename = document.querySelector("#forename");
+        forename.value = params.get("forename");
 
         params.forEach((value, key) => {
-            
+
+            const names = document.querySelectorAll('["name=${key}"]')
+
+            names.forEach((name) {
+
+            })
+
         })
+
+
 
         
 

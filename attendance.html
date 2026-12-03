@@ -100,7 +100,7 @@ Attendance Registration Form
 
             <input id="submit" type="submit" value="Continue">
 
-            
+            <!--hidden personal details data-->
             <input type="hidden" name="forename" id="hidden-forename">
             <input type="hidden" name="surname" id="hidden-surname">
             <input type="hidden" name="email" id="hidden-email">
@@ -193,10 +193,9 @@ Attendance Registration Form
             }
         }
 
-
+        
         let params = new URLSearchParams(document.location.search);
-
-        // This is the missing part that fills your hidden inputs:
+        //set personal details data
         document.getElementById("hidden-forename").value = params.get("forename") || "";
         document.getElementById("hidden-surname").value = params.get("surname") || "";
         document.getElementById("hidden-email").value = params.get("email") || "";

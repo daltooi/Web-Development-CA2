@@ -23,9 +23,6 @@ Additional Requirements for Physical Attendees Registration Form
 
         <form action="review.html" method="get">
 
-
-
-
             <div class="form-input">
                 <label>Passport Number: </label>
                 <input type="text" name="passport" id="passort">
@@ -73,11 +70,20 @@ Additional Requirements for Physical Attendees Registration Form
 
             <input id="submit" type="submit" value="Continue">
 
-
-            <input type="hidden" name="attendenceType" id="hidden-attendenceType">
+            <!--hidden attendance data-->
+            <input type="hidden" name="attendanceType" id="hidden-attendanceType">
             <input type="hidden" name="arrivalDate" id="hidden-arrivalDate">
             <input type="hidden" name="arrivalTime" id="hidden-arrivalTime">
             <input type="hidden" name="experience" id="hidden-experience">
+
+            <!--hidden personal details data-->
+            <input type="hidden" name="forename" id="hidden-forename">
+            <input type="hidden" name="surname" id="hidden-surname">
+            <input type="hidden" name="email" id="hidden-email">
+            <input type="hidden" name="phone" id="hidden-phone">
+            <input type="hidden" name="dob" id="hidden-dob">
+            <input type="hidden" name="portfolio" id="hidden-portfolio">
+            <input type="hidden" name="nationality" id="hidden-nationality">
 
         </form>
 
@@ -92,13 +98,23 @@ Additional Requirements for Physical Attendees Registration Form
 
         }
 
+
+    
         let params = new URLSearchParams(document.location.search)
 
+        //set attendance data
         document.getElementById("hidden-attendanceType").value = params.get("attendanceType") || "";
         document.getElementById("hidden-arrivalDate").value = params.get("arrivalDate") || "";
         document.getElementById("hidden-arrivalTime").value = params.get("arrivalTime") || "";
         document.getElementById("hidden-experience").value = params.get("experience") || "";
-
+        //set personal details data
+        document.getElementById("hidden-forename").value = params.get("forename") || "";
+        document.getElementById("hidden-surname").value = params.get("surname") || "";
+        document.getElementById("hidden-email").value = params.get("email") || "";
+        document.getElementById("hidden-phone").value = params.get("phone") || "";
+        document.getElementById("hidden-dob").value = params.get("dob") || "";
+        document.getElementById("hidden-portfolio").value = params.get("portfolio") || "";
+        document.getElementById("hidden-nationality").value = params.get("nationality") || "";
 
         // loop through all selected (checked) talks and create a hidden input for each to pass on
         let form = document.querySelector("form");
