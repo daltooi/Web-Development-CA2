@@ -10,10 +10,13 @@
 </head>
 
 <body>
+
     <div id="container">
+
         <div class="count step1">
             <span>1</span>
         </div>
+
         <h1>Personal Information Registration</h1>
 
 
@@ -263,7 +266,9 @@
             <input id="submit" type="submit" value="Continue">
 
         </form>
+
     </div>
+
     <script>
 
         function isForenameValid() {
@@ -274,7 +279,7 @@
                 elementIsValid = false
                 errorMessage += "Please enter your forename."
             }
-            if (!document.getElementById("forename").value.match(/^[a-zA-Z]+$/)) {
+            else if (!document.getElementById("forename").value.match(/^[a-zA-Z]+$/)) {
                 elementIsValid = false
                 errorMessage += "Please enter a valid forename."
             }
@@ -291,7 +296,7 @@
                 elementIsValid = false
                 errorMessage += "Please enter your surname."
             }
-            if (!document.getElementById("surname").value.match(/^[a-zA-Z]+$/)) {
+            else if (!document.getElementById("surname").value.match(/^[a-zA-Z]+$/)) {
                 elementIsValid = false
                 errorMessage += "Please enter a valid surname."
             }
@@ -308,8 +313,7 @@
                 elementIsValid = false
                 errorMessage += "Please enter an email."
             }
-            if (!document.getElementById("email").value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/))
-            {
+            else if (!document.getElementById("email").value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)){
                 elementIsValid = false
                 errorMessage += "Please enter a valid email."
             }
@@ -326,7 +330,7 @@
                 elementIsValid = false
                 errorMessage += "Please enter your phone number."
             }
-            if (!document.getElementById("phone").value.match(/^08\d{8}$/)) {
+            else if (!document.getElementById("phone").value.match(/^08\d{8}$/)) {
                 elementIsValid = false
                 errorMessage += "Please enter a valid phone number."
             }
@@ -343,7 +347,7 @@
                 elementIsValid = false
                 errorMessage += "Please enter your date of birth."
             }
-            if (!document.getElementById("dob").value.match(/^\d{4}-\d{2}-\d{2}$/)) {
+            else if (!document.getElementById("dob").value.match(/^\d{4}-\d{2}-\d{2}$/)) {
                 elementIsValid = false
                 errorMessage += "Please enter a valid date of birth."
             }
@@ -408,6 +412,7 @@
         nationality.addEventListener("input", isNationalityValid)
 
     </script>
+
 </body>
 
 </html>

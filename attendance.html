@@ -27,7 +27,7 @@ Attendance Registration Form
 
             <div class="form-input">
                 <label>Attendance Type</label>
-                <select name="attendanceType" id="attendance">
+                <select name="attendanceType" id="attendanceType">
                     <option disabled="" selected="">Select Type</option>
                     <option value="physical">Physical</option>
                     <option value="virtual">Virtual</option>
@@ -37,13 +37,13 @@ Attendance Registration Form
 
             <div class="form-input">
                 <label>Arrival Date: </label>
-                <input type="date" name="arrivalDate" id="arrivalDate">
+                <input type="date" name="arrivalDate" id="arrivalDate" min="2027-01-04" max="2027-01-08">
                 <label id="arrivalDateErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Preferred Arrival Time: </label>
-                <input type="time" name="arrivalTime" id="arrivalTime" min="09:00" max="18:30">
+                <input type="time" name="arrivalTime" id="arrivalTime">
                 <label id="arrivalTimeErrorMessage" class="error"></label>
             </div>
 
@@ -90,11 +90,11 @@ Attendance Registration Form
 
             <div class="form-input">
                 <label>Previous Experience</label>
-                <div class="value-display" id="valueDisplay">0</div>
+                <div class="value-display" id="valueDisplay"></div>
                 <div class="slider-container">
                     <input type="range" id="experience" name="experience" class="slider" min="-1" max="10" value="-1">
                 </div>
-                <label name="experienceText" id="textDisplay"></label>
+                <label name="experienceText" id="textDisplay">Select a value.</label>
                 <label id="experienceErrorMessage" class="error"></label>
             </div>
 
@@ -117,11 +117,11 @@ Attendance Registration Form
             let elementIsValid = true
             let errorMessage = ""
 
-            if (document.getElementById("attendance").value === "Select Type") {
+            if (document.getElementById("attendanceType").value === "Select Type") {
                 elementIsValid = false
                 errorMessage += "Please enter your attendance type."
             }
-
+            
             document.getElementById("attendanceErrorMessage").innerHTML = errorMessage
             return elementIsValid
         }
@@ -133,6 +133,11 @@ Attendance Registration Form
             if (document.getElementById("arrivalTime").value.length === 0) {
                 elementIsValid = false
                 errorMessage += "Please enter your arrival time."
+            }
+            else if (document.getElementById("arrivalTime").value > "18:30" || document.getElementById("arrivalTime").value < "08:30"){
+                elementIsValid = false
+                errorMessage += "Please enter a valid time (8:30-18:30)"
+                 
             }
 
             document.getElementById("arrivalTimeErrorMessage").innerHTML = errorMessage
@@ -148,13 +153,10 @@ Attendance Registration Form
                 errorMessage += "Please enter your arrival date."
             }
 
-            if (!document.getElementById("arrivalDate").value.match(/^\d{4}-\d{2}-\d{2}$/)) {
-                elementIsValid = false
-                errorMessage += "Please enter a valid arrival date."
-            }
             document.getElementById("arrivalDateErrorMessage").innerHTML = errorMessage
             return elementIsValid
         }
+        
         function isExperienceValid() {
             let elementIsValid = true
             let errorMessage = ""
@@ -197,7 +199,6 @@ Attendance Registration Form
             }
         }
 
-
         let params = new URLSearchParams(document.location.search);
         //set personal details data
         document.getElementById("hidden-forename").value = params.get("forename") || "";
@@ -207,7 +208,6 @@ Attendance Registration Form
         document.getElementById("hidden-dob").value = params.get("dob") || "";
         document.getElementById("hidden-portfolio").value = params.get("portfolio") || "";
         document.getElementById("hidden-nationality").value = params.get("nationality") || "";
-
 
         // range slider code
         const rangeSlider = document.getElementById("experience");
@@ -220,30 +220,39 @@ Attendance Registration Form
         });
 
         textDisplay = document.getElementById("textDisplay");
+
         rangeSlider.addEventListener("input", () => {
+
             const value = rangeSlider.value;
+
             if (value == -1) {
                 textDisplay.textContent = "Select a value";
+                valueDisplay.textContent = "";
             } else if (value == 0) {
                 textDisplay.textContent = "None";
+
             } else if (value == 1 && value <= 3) {
                 textDisplay.textContent = "Beginner";
+
             } else if (value >= 4 && value <= 6) {
                 textDisplay.textContent = "Intermediate";
+
             } else if (value >= 7 && value <= 9) {
                 textDisplay.textContent = "Advanced";
+
             } else if (value == 10) {
                 textDisplay.textContent = "Expert";
             }
         });
 
-        attendance.addEventListener("input", isAttendanceValid)
+        attendanceType.addEventListener("input", isAttendanceValid)
         arrivalTime.addEventListener("input", isArrivalTimeValid)
         arrivalDate.addEventListener("input", isArrivalDateValid)
         experience.addEventListener("input", isExperienceValid)
         talks.addEventListener("input", isTalksValid)
 
     </script>
+
 </body>
 
 </html>
