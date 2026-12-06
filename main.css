@@ -144,6 +144,15 @@ h1 {
     max-height: 200px;
 }
 
+#badgeColorBox {
+    width: 30px; 
+    height: 30px; 
+    display: inline-block; 
+    vertical-align: middle; 
+    border: 1px solid #ccc; 
+    border-radius: 4px;
+}
+
 /*
 Source - https://stackoverflow.com/a/69395781
 Posted by Tushar

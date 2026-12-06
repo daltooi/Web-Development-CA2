@@ -377,12 +377,8 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="form-input">
                     <label>Badge color: </label>
-                    <div class="form-input">
-                        <label>Badge color: </label>
-                        <div id="badgeColor"
-                            style="width: 30px; height: 30px; display: inline-block; vertical-align: middle; border: 1px solid #ccc; border-radius: 4px;">
-                        </div>
-                    </div>
+                    <div id="badgeColorBox"></div>
+                    <input type="hidden" name="badgeColor" id="badgeColorInput">
                 </div>
 
             </div>
@@ -474,12 +470,28 @@ Review Details, Declaration and Submission Registration Form
 
                 }
 
-                photoName = "./images/" + "dkit.jpg"
-                document.getElementById("photoPreview").src = photoName;
-                document.getElementById("badgeColor").style.backgroundColor = savedBadgeColor;
 
             })
         })
+
+        // photo display
+        let photoName = params.get("photo");
+        photoName = "./images/" + photoName
+        document.getElementById("photoPreview").src = photoName;
+
+        // badge color display
+        let badgeColor = params.get("badgeColor");
+        if (badgeColor) {
+            // 1. Display the flat color in your div swatch
+            document.getElementById("badgeColorBox").style.backgroundColor = badgeColor;
+
+            // 2. Put the value into your hidden input so it submits to finalForm.html
+            document.getElementById("badgeColorInput").value = badgeColor;
+        }
+        else if (badgeColor === "") {
+            
+        }
+
 
     </script>
 
