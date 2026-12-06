@@ -28,7 +28,7 @@ body.reviewPage {
     flex-direction:row;
     flex: 1 1 100%;
     margin-bottom:5px;
-    background-color: rgb(112, 112, 112);
+    background-color: rgb(221, 221, 221);
 }
 
 .form-input input[type="file"] {
@@ -123,6 +123,11 @@ h1 {
 .reviewFinish input {
     margin-bottom: 20px;
     
+}
+
+.review_container input[type="checkbox"] {
+    width: 20px;
+    height : 20px;
 }
 
 #dialog {

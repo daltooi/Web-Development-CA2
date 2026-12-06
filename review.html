@@ -23,7 +23,7 @@ Review Details, Declaration and Submission Registration Form
 
         <h1>Review Details, Declaration and Submission Registration</h1>
 
-        <form action="finalForm.html" method="get" novalidate>
+        <form action="finalForm.html" method="get" novalidate onsubmit="return isFormValid()">
 
             <div class="reviewBox">
 
@@ -385,18 +385,20 @@ Review Details, Declaration and Submission Registration Form
 
             <div class="reviewFinish">
 
-                <div class="select_container">
-                    <input type="checkbox" required>
+                <div class="review_container">
+                    <input type="checkbox" required id="check1" name="check1">
                     <label>I confirm that the information I have listed above is correct.</label>
+                    <label id="check1ErrorMessage" class="error"></label>
                 </div>
 
-                <div class="select_container">
-                    <input type="checkbox" required>
+                <div class="review_container">
+                    <input type="checkbox" required id="check2" name="check2">
                     <label>I accept the the conference’s registration terms and conditions.</label>
+                    <label id="check2ErrorMessage" class="error"></label>
                 </div>
 
-                <div class="select_container">
-                    <input type="checkbox">
+                <div class="review_container">
+                    <input type="checkbox" id="check3" name="check3">
                     <label>I allow additional information about future confrences to be sent to me.</label>
                 </div>
 
@@ -416,13 +418,15 @@ Review Details, Declaration and Submission Registration Form
 
     <script>
         //dialog
-        const dialog = document.getElementById("dialog")
-        const dialogButton = document.getElementById("dialogButton")
-        const submit = document.getElementById("submit")
-        const exit = document.getElementById("exit")
+        let dialog = document.getElementById("dialog")
+        let dialogButton = document.getElementById("dialogButton")
+        let submit = document.getElementById("submit")
+        let exit = document.getElementById("exit")
 
         dialogButton.addEventListener("click", () => {
-            dialog.showModal();
+            if (isFormValid()) {
+                dialog.showModal();
+            }
         });
 
         exit.addEventListener("click", () => {
@@ -430,17 +434,17 @@ Review Details, Declaration and Submission Registration Form
         });
 
         //fill review textboxes
-        const params = new URLSearchParams(window.location.search)
+        let params = new URLSearchParams(window.location.search)
 
         params.forEach((value, key) => {
 
-            const names = document.querySelectorAll(`[name="${key}"]`)
+            let names = document.querySelectorAll(`[name="${key}"]`)
 
             names.forEach((name) => {
                 if (name.type === "checkbox") {
                     if (name.value === value) {
                         name.checked = true
-                    } else if (name.value === value) {
+                    } else {
                         name.type = "hidden"
                         name.nextElementSibling.style.display = "none";
                     }
@@ -450,9 +454,9 @@ Review Details, Declaration and Submission Registration Form
 
                 if (name.name === "experience") {
 
-                    const xpNum = Number(name.value)
-                    const valueDisplay = document.getElementById("valueDisplay")
-                    const labelDisplay = document.getElementById("textDisplay")
+                    let xpNum = Number(name.value)
+                    let valueDisplay = document.getElementById("valueDisplay")
+                    let labelDisplay = document.getElementById("textDisplay")
 
                     valueDisplay.textContent = xpNum
 
@@ -489,8 +493,54 @@ Review Details, Declaration and Submission Registration Form
             document.getElementById("badgeColorInput").value = badgeColor;
         }
         else if (badgeColor === "") {
-            
+
         }
+
+        //submit checkboxes
+        function isCheck1Valid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            let checkboxes = document.querySelectorAll('input[name="check1"]:checked');
+            if (checkboxes.length === 0) {
+                elementIsValid = false
+                errorMessage += "Must check to continue."
+            }
+
+            document.getElementById("check1ErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isCheck2Valid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            let checkboxes = document.querySelectorAll('input[name="check2"]:checked');
+            if (checkboxes.length === 0) {
+                elementIsValid = false
+                errorMessage += "Must check to continue."
+            }
+
+            document.getElementById("check2ErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+
+
+        function isFormValid() {
+            let check1 = isCheck1Valid()
+            let check2 = isCheck2Valid()
+
+
+            if (check1 && check2) {
+                return true
+            }
+            else {
+                return false
+            }
+        }
+
+    
 
 
     </script>
