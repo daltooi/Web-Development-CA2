@@ -36,15 +36,16 @@ Additional Requirements for Physical Attendees Registration Form
             <img id="photoPreview" src="">
 
             <div class="form-input">
-                <label>Dietry Requirements: </label>
-                <select name="dietryRequirements" id="dietryReq">
+                <label>Dietary Requirements: </label>
+                <select name="dietaryRequirements" id="dietaryReq">
                     <option disabled="" selected="">Select Type</option>
                     <option value="none">None</option>
                     <option value="vegetarian">Vegetarian</option>
                     <option value="vegan">Vegan</option>
+                    <option value="gluten">Gluten free</option>
                     <option value="other">Other</option>
                 </select>
-                <label id="dietryReqErrorMessage" class="error"></label>
+                <label id="dietaryReqErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
@@ -91,14 +92,11 @@ Additional Requirements for Physical Attendees Registration Form
 
 
     <script>
-        function loadPhoto()
-        {
+        function loadPhoto() {
             input = document.getElementById("photo");
             photoName = "./images/" + input.files[0].name
             document.getElementById("photoPreview").src = photoName;
-
         }
-
 
         let params = new URLSearchParams(document.location.search)
 
@@ -128,7 +126,6 @@ Additional Requirements for Physical Attendees Registration Form
             form.appendChild(hiddenInput);
         });
 
-
         function isPassportValid() {
             let elementIsValid = true
             let errorMessage = ""
@@ -137,7 +134,7 @@ Additional Requirements for Physical Attendees Registration Form
                 elementIsValid = false
                 errorMessage += "Please enter your passport number."
             }
-            else if (!document.getElementById("passport").value.match(/^[A-Za-z0-9]{6,9}$/)) {
+            else if (!document.getElementById("passport").value.match(/^[A-Z0-9]{2}\d{7}$/)) {
                 elementIsValid = false
                 errorMessage += "Please enter a valid passport number."
             }
@@ -146,34 +143,28 @@ Additional Requirements for Physical Attendees Registration Form
             return elementIsValid
         }
 
-        function isDietryReqValid() {
+        function isDietaryReqValid() {
             let elementIsValid = true
             let errorMessage = ""
 
-            if (document.getElementById("dietryReq").value === "Select Type") {
+            if (document.getElementById("dietaryReq").value === "Select Type") {
                 elementIsValid = false
-                errorMessage += "Please enter your dietry requirements."
+                errorMessage += "Please enter your dietary requirements."
             }
 
-            document.getElementById("dietryReqErrorMessage").innerHTML = errorMessage
+            document.getElementById("dietaryReqErrorMessage").innerHTML = errorMessage
             return elementIsValid
         }
 
-
         passport.addEventListener("input", isPassportValid)
-        dietryReq.addEventListener("input", isDietryReqValid)
-
-
-
-
-
+        dietaryReq.addEventListener("input", isDietaryReqValid)
 
         function isFormValid() {
             let passportValid = isPassportValid()
-            let dietryReqValid = isDietryReqValid()
+            let dietaryReqValid = isDietaryReqValid()
 
 
-            if (passportValid && dietryReqValid) {
+            if (passportValid && dietaryReqValid) {
                 return true
             }
             else {

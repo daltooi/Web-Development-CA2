@@ -23,7 +23,7 @@ Review Details, Declaration and Submission Registration Form
 
         <h1>Review Details, Declaration and Submission Registration</h1>
 
-        <form action="finalForm.html" method="get">
+        <form action="finalForm.html" method="get" novalidate>
 
             <div class="reviewBox">
 
@@ -365,6 +365,7 @@ Review Details, Declaration and Submission Registration Form
                         <option value="none">None</option>
                         <option value="vegetarian">Vegetarian</option>
                         <option value="vegan">Vegan</option>
+                        <option value="gluten">Gluten free</option>
                         <option value="other">Other</option>
                     </select>
                 </div>
@@ -376,7 +377,7 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="form-input">
                     <label>Badge color: </label>
-                    <input type="color" readonly name="badgeColor">
+
                 </div>
 
             </div>
@@ -470,17 +471,12 @@ Review Details, Declaration and Submission Registration Form
                     }
 
                 }
+
         photoName = "./images/" + "dkit.jpg"
         document.getElementById("photoPreview").src = photoName;
-
-
+ 
             })
         })
-
-
-
-
-
 
     </script>
 
