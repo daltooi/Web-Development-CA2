@@ -16,6 +16,7 @@ Attendance Registration Form
 <body>
 
     <div id="container">
+        
         <div class="count step2">
             <span>2</span>
         </div>
@@ -24,8 +25,8 @@ Attendance Registration Form
 
         <form action="additionalRequirements.html" method="get" novalidate onsubmit="return isFormValid()">
 
-
             <div class="form-input">
+
                 <label>Attendance Type</label>
                 <select name="attendanceType" id="attendanceType">
                     <option disabled="" selected="">Select Type</option>
@@ -33,18 +34,23 @@ Attendance Registration Form
                     <option value="virtual">Virtual</option>
                 </select>
                 <label id="attendanceErrorMessage" class="error"></label>
+
             </div>
 
             <div class="form-input">
+
                 <label>Arrival Date: </label>
                 <input type="date" name="arrivalDate" id="arrivalDate" min="2027-01-04" max="2027-01-08">
                 <label id="arrivalDateErrorMessage" class="error"></label>
+
             </div>
 
             <div class="form-input">
+
                 <label>Preferred Arrival Time: </label>
                 <input type="time" name="arrivalTime" id="arrivalTime">
                 <label id="arrivalTimeErrorMessage" class="error"></label>
+
             </div>
 
             <div class="form-input">
@@ -89,6 +95,7 @@ Attendance Registration Form
             </div>
 
             <div class="form-input">
+
                 <label>Previous Experience</label>
                 <div class="value-display" id="valueDisplay"></div>
                 <div class="slider-container">
@@ -96,6 +103,7 @@ Attendance Registration Form
                 </div>
                 <label name="experienceText" id="textDisplay">Select a value.</label>
                 <label id="experienceErrorMessage" class="error"></label>
+
             </div>
 
             <input id="submit" type="submit" value="Continue">

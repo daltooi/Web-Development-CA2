@@ -1,21 +1,20 @@
 body {
-  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #fcfcfc;
-  background-color: #354870;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #fcfcfc;
+    background-color: #354870;
 }
 
 body.reviewPage {
-    color:#e7e7e7
+    color: #e7e7e7
 }
 
 .form-input {
-    display:flex;
-    flex-direction:row;
-    margin-bottom:18px;
-    max-width:590px;
-    gap:20px;
+    display: flex;
+    flex-direction: row;
+    margin-bottom: 18px;
+    max-width: 590px;
+    gap: 20px;
     align-items: flex-start;
-    
 }
 
 .form-input label {
@@ -24,10 +23,10 @@ body.reviewPage {
 
 .form-input input,
 .form-input textarea {
-    display:flex;
-    flex-direction:row;
+    display: flex;
+    flex-direction: row;
     flex: 1 1 100%;
-    margin-bottom:5px;
+    margin-bottom: 5px;
     background-color: rgb(112, 112, 112);
 }
 
@@ -42,25 +41,23 @@ body.reviewPage {
 }
 
 /*Mobile screen dimensions */
-@media screen and (max-width: 500px)
-{
+@media screen and (max-width: 500px) {
     .form-input {
-        flex-direction:column;
+        flex-direction: column;
     }
+
     .form-input label {
         flex: 1;
     }
 }
 
 /*Tablet screen dimensions */
-@media screen and (max-width: 999px)
-{
-    .form-input
-    {
-        flex-direction:column;
+@media screen and (max-width: 999px) {
+    .form-input {
+        flex-direction: column;
     }
-    .form-input label
-    {
+
+    .form-input label {
         flex: 1;
     }
 }
@@ -72,24 +69,22 @@ body.reviewPage {
     margin: 0 auto;
     height: 93vh;
     background-color: rgb(24, 24, 24);
-    overflow:auto;
+    overflow: auto;
     border-radius: 2px;
-    
-    
 }
 
 h1 {
-    font-style:italic;
-    text-align:center;
+    font-style: italic;
+    text-align: center;
 }
 
 #submit {
-    flex:auto;
+    flex: auto;
 }
 
 /* attendance */
 .select_container {
-    display : grid;
+    display: grid;
     grid-template-columns: max-content auto;
     flex-direction: column;
     gap: 5px;
@@ -97,19 +92,19 @@ h1 {
 
 .select_container input[type="checkbox"] {
     width: 20px;
-    height : 20px;
+    height: 20px;
 }
 
 /* registration */
 .optional {
-    color:#2c8fff;
+    color: #2c8fff;
 }
 
 /* review */
 .reviewBox {
     margin-bottom: 80px;
     background-color: #383838;
-    padding:12px;
+    padding: 12px;
     border-radius: 4px;
     color: #ffffff;
     border: medium rgb(71, 166, 255) solid;
@@ -122,12 +117,11 @@ h1 {
 
 .reviewFinish input {
     margin-bottom: 20px;
-    
 }
 
 #dialog {
     background-color: #1b1b1b;
-    color:#ffffff
+    color: #ffffff
 }
 
 #dialog::backdrop {
@@ -145,12 +139,23 @@ h1 {
 }
 
 #badgeColorBox {
-    width: 30px; 
-    height: 30px; 
-    display: inline-block; 
-    vertical-align: middle; 
-    border: 1px solid #ccc; 
+    width: 30px;
+    height: 30px;
+    display: inline-block;
+    vertical-align: middle;
+    border: 1px solid #ccc;
     border-radius: 4px;
+}
+
+select {
+    background-color: rgb(112, 112, 112);
+}
+
+.reviewPage select {
+    pointer-events: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: rgb(112, 112, 112);
 }
 
 /*
@@ -160,58 +165,58 @@ Retrieved 2026-11-18, License - CC BY-SA 4.0
 */
 
 .count {
-     position: relative;
-     width: 80px;
-     height: 80px;
-     margin-right: px;
-     display: inline-block;
-     border: 1px solid #2c8fff;
-     border-radius: 50%;
-     font-family: Arial;
-     color: #2c8fff ;
-     font-size: 30px;
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin-right: px;
+    display: inline-block;
+    border: 1px solid #2c8fff;
+    border-radius: 50%;
+    font-family: Arial;
+    color: #2c8fff;
+    font-size: 30px;
 }
 
- .count span {
-     position: absolute;
-     left: 50%;
-     top: 50%;
-     transform: translate(-50%, -50%);
-     z-index: 2;
+.count span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
 }
 
- .count:after {
-     position: absolute;
-     content: "";
-     background: #181818;
-     width: 60px;
-     height: 60px;
-     border-radius: 50%;
-     left: 10px;
-     top: 10px; 
+.count:after {
+    position: absolute;
+    content: "";
+    background: #181818;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    left: 10px;
+    top: 10px;
 }
 
- .count:before {
-     position: absolute;
-     content: "";
-     border: 40px solid #2c8fff;
-     border-radius: 50%;
-     height: 0;
-     width: 0;
-     transform: rotate(45deg);
+.count:before {
+    position: absolute;
+    content: "";
+    border: 40px solid #2c8fff;
+    border-radius: 50%;
+    height: 0;
+    width: 0;
+    transform: rotate(45deg);
 }
 
- .count.step1:before {
-     border-left-color: transparent;
-     border-bottom-color: transparent;
-     border-right-color: transparent;
+.count.step1:before {
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    border-right-color: transparent;
 }
 
- .count.step2:before {
-     border-left-color: transparent;
-     border-bottom-color: transparent;
+.count.step2:before {
+    border-left-color: transparent;
+    border-bottom-color: transparent;
 }
 
- .count.step3:before {
-     border-left-color: transparent;
+.count.step3:before {
+    border-left-color: transparent;
 }

@@ -16,26 +16,33 @@ Additional Requirements for Physical Attendees Registration Form
 <body>
 
     <div id="container">
+
         <div class="count step3">
             <span>3</span>
         </div>
+        
         <h1>Additional Requirements for Physical Attendees Registration</h1>
 
         <form action="review.html" method="get" novalidate onsubmit="return isFormValid()">
 
             <div class="form-input">
+
                 <label>Passport Number: </label>
                 <input type="text" name="passport" id="passport">
                 <label id="passportErrorMessage" class="error"></label>
+
             </div>
 
             <div class="form-input">
+
                 <label for="photo">Photo: </label>
                 <input type="file" id="photo" name="photo" onchange="loadPhoto()" accept="image">
+
             </div>
             <img id="photoPreview" src="">
 
             <div class="form-input">
+
                 <label>Dietary Requirements: </label>
                 <select name="dietaryRequirements" id="dietaryReq">
                     <option disabled="" selected="">Select Type</option>
@@ -46,26 +53,33 @@ Additional Requirements for Physical Attendees Registration Form
                     <option value="other">Other</option>
                 </select>
                 <label id="dietaryReqErrorMessage" class="error"></label>
+
             </div>
 
             <div class="form-input">
+
                 <label class="optional">(optional)</label>
                 <label>Accessibility Requirements: </label>
                 <input type="text" name="accessReq" id="accessReq">
                 <label id="accessReqErrorMessage" class="error"></label>
+
             </div>
 
             <div class="form-input">
+
                 <label class="optional">(optional)</label>
                 <label>Additional Comments: </label>
                 <input type="textarea" name="addComments" id="addComments">
                 <label id="addCommentsErrorMessage" class="error"></label>
+
             </div>
 
             <div class="form-input">
+
                 <label class="optional">(optional)</label>
                 <label>Badge color: </label>
                 <input type="color" name="badgeColor" id="idColor">
+
             </div>
 
             <input id="submit" type="submit" value="Continue">
@@ -171,6 +185,7 @@ Additional Requirements for Physical Attendees Registration Form
         }
 
     </script>
+
 </body>
 
 </html>

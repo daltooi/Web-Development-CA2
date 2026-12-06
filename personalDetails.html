@@ -9,6 +9,10 @@
     <link href="main.css" rel="stylesheet" type="text/css">
 </head>
 
+<!--
+Personal Details form
+-->
+
 <body>
 
     <div id="container">
@@ -19,43 +23,42 @@
 
         <h1>Personal Information Registration</h1>
 
-
-        <form action="attendance.html" method="get" novalidate onsubmit = "return isFormValid()">
+        <form action="attendance.html" method="get" novalidate onsubmit="return isFormValid()">
 
             <div class="form-input">
                 <label>Forename:</label>
                 <input type="text" name="forename" id="forename">
-                <label id = "forenameErrorMessage" class="error"></label>
+                <label id="forenameErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Surname:</label>
                 <input type="text" name="surname" id="surname">
-                <label id = "surnameErrorMessage" class="error"></label>
+                <label id="surnameErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Email address:</label>
                 <input type="text" name="email" id="email">
-                <label id = "emailErrorMessage" class="error"></label>
+                <label id="emailErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Telephone Number:</label>
                 <input type="tel" name="phone" id="phone">
-                <label id = "phoneErrorMessage" class="error"></label>
+                <label id="phoneErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Date of birth</label>
                 <input type="date" name="dob" id="dob" min="1900-01-01" max="2008-12-02">
-                <label id = "DOBErrorMessage" class="error"></label>
+                <label id="DOBErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label>Personal or portfolio website:</label>
                 <input type="text" name="portfolio" id="portfolio">
-                <label id = "portfolioErrorMessage" class="error"></label>
+                <label id="portfolioErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
@@ -260,7 +263,7 @@
                     <option value="zm">Zambia</option>
                     <option value="zw">Zimbabwe</option>
                 </select>
-                <label id = "nationalityErrorMessage" class="error"></label>
+                <label id="nationalityErrorMessage" class="error"></label>
             </div>
 
             <input id="submit" type="submit" value="Continue">
@@ -313,7 +316,7 @@
                 elementIsValid = false
                 errorMessage += "Please enter an email."
             }
-            else if (!document.getElementById("email").value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)){
+            else if (!document.getElementById("email").value.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
                 elementIsValid = false
                 errorMessage += "Please enter a valid email."
             }
@@ -398,7 +401,7 @@
             if (forenameIsValid && surnameIsValid && emailIsValid && phoneIsValid && dobIsValid && nationalityIsValid && portfolioIsValid) {
                 return true
             }
-            else{
+            else {
                 return false
             }
         }
