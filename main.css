@@ -27,7 +27,7 @@ body.reviewPage {
     flex-direction: row;
     flex: 1 1 100%;
     margin-bottom: 5px;
-    background-color: rgb(112, 112, 112);
+    background-color: rgb(201, 201, 201);
 }
 
 .form-input input[type="file"] {
@@ -176,7 +176,7 @@ select {
     pointer-events: none;
     appearance: none;
     -webkit-appearance: none;
-    background-color: rgb(112, 112, 112);
+    background-color: rgb(165, 165, 165);
 }
 
 /*
