@@ -337,7 +337,7 @@ Review Details, Declaration and Submission Registration Form
                         <input type="range" id="rangeSlider" name="experience" class="slider" min="0" max="10"
                             value="0">
                     </div>
-                    <label name="experienceText" id="textDisplay">Complete Begginer</label>
+                    <label name="experienceText" id="textDisplay">Complete Beginner</label>
                 </div>
 
 
@@ -354,14 +354,14 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="form-input">
                     <label for="photo">Photo: </label>
-                    <input type="file" id="photo" name="photo" for="photo" onchange="loadPhoto()" readonly>
+                
                 </div>
                 <img id="photoPreview" src="">
 
                 <div class="form-input">
-                    <label>Dietry Requirements: </label>
-                    <select name="dietryRequirements">
-                        <option disabled="" selected="">select Type</option>
+                    <label>Dietary Requirements: </label>
+                    <select name="dietaryRequirements">
+                        <option disabled="" selected="">Select Type</option>
                         <option value="none">None</option>
                         <option value="vegetarian">Vegetarian</option>
                         <option value="vegan">Vegan</option>
@@ -384,12 +384,12 @@ Review Details, Declaration and Submission Registration Form
             <div class="reviewFinish">
 
                 <div class="select_container">
-                    <input type="checkbox">
+                    <input type="checkbox" required>
                     <label>I confirm that the information I have listed above is correct.</label>
                 </div>
 
                 <div class="select_container">
-                    <input type="checkbox">
+                    <input type="checkbox" required>
                     <label>I accept the the conference’s registration terms and conditions.</label>
                 </div>
 
@@ -470,7 +470,8 @@ Review Details, Declaration and Submission Registration Form
                     }
 
                 }
-
+        photoName = "./images/" + "dkit.jpg"
+        document.getElementById("photoPreview").src = photoName;
 
 
             })

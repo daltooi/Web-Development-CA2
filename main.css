@@ -139,6 +139,10 @@ h1 {
     color: #ff6565;
 }
 
+#photoPreview {
+    max-width: 200px;
+    max-height: 200px;
+}
 /*
 Source - https://stackoverflow.com/a/69395781
 Posted by Tushar

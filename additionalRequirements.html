@@ -31,7 +31,7 @@ Additional Requirements for Physical Attendees Registration Form
 
             <div class="form-input">
                 <label for="photo">Photo: </label>
-                <input type="file" id="photo" name="photo" onchange="loadPhoto()">
+                <input type="file" id="photo" name="photo" onchange="loadPhoto()" accept="image">
             </div>
             <img id="photoPreview" src="">
 
@@ -91,16 +91,12 @@ Additional Requirements for Physical Attendees Registration Form
 
 
     <script>
-        function loadPhoto() {
-            const input = document.getElementById("photo");
-            if (input.files && input.files[0]) {
-                const reader = new FileReader();
-                reader.onload = function (e) {
-                    document.getElementById("photoPreview").src = e.target.result;
-                    sessionStorage.setItem("uploadedPhoto", e.target.result);
-                };
-                reader.readAsDataURL(input.files[0]);
-            }
+        function loadPhoto()
+        {
+            input = document.getElementById("photo");
+            photoName = "./images/" + input.files[0].name
+            document.getElementById("photoPreview").src = photoName;
+
         }
 
 
