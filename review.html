@@ -33,22 +33,27 @@ Review Details, Declaration and Submission Registration Form
                     <label>Forename:</label>
                     <input type="text" name="forename" id="forename" readonly>
                 </div>
+
                 <div class="form-input">
                     <label>Surname:</label>
                     <input type="text" name="surname" readonly>
                 </div>
+
                 <div class="form-input">
                     <label>Email address:</label>
                     <input type="text" name="email" readonly>
                 </div>
+
                 <div class="form-input">
                     <label>Telephone Number:</label>
                     <input type="text" name="phone" id="phone" readonly>
                 </div>
+
                 <div class="form-input">
                     <label>Date of birth</label>
                     <input type="text" name="dob" id="dob" readonly>
                 </div>
+
                 <div class="form-input">
                     <label>Personal or portfolio website:</label>
                     <input type="text" name="portfolio" id="portfolio" readonly>
@@ -256,7 +261,6 @@ Review Details, Declaration and Submission Registration Form
                         <option value="zm">Zambia</option>
                         <option value="zw">Zimbabwe</option>
                     </select>
-
                 </div>
 
             </div>
@@ -291,7 +295,6 @@ Review Details, Declaration and Submission Registration Form
                     <label>Talks:</label>
 
                     <div class="select_container">
-
 
                         <input type="checkbox" name="talk" value="webdev">
                         <label>Web Development:</label>
@@ -328,8 +331,6 @@ Review Details, Declaration and Submission Registration Form
 
                 </div>
 
-
-
                 <div class="form-input">
                     <label>Previous Experience</label>
                     <div class="value-display" id="valueDisplay">0</div>
@@ -339,7 +340,6 @@ Review Details, Declaration and Submission Registration Form
                     </div>
                     <label name="experienceText" id="textDisplay">Complete Beginner</label>
                 </div>
-
 
             </div>
 
@@ -354,7 +354,7 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="form-input">
                     <label for="photo">Photo: </label>
-                
+
                 </div>
                 <img id="photoPreview" src="">
 
@@ -377,7 +377,12 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="form-input">
                     <label>Badge color: </label>
-
+                    <div class="form-input">
+                        <label>Badge color: </label>
+                        <div id="badgeColor"
+                            style="width: 30px; height: 30px; display: inline-block; vertical-align: middle; border: 1px solid #ccc; border-radius: 4px;">
+                        </div>
+                    </div>
                 </div>
 
             </div>
@@ -409,7 +414,6 @@ Review Details, Declaration and Submission Registration Form
                     </div>
                 </dialog>
 
-
             </div>
         </form>
     </div>
@@ -429,7 +433,6 @@ Review Details, Declaration and Submission Registration Form
             dialog.close();
         });
 
-
         //fill review textboxes
         const params = new URLSearchParams(window.location.search)
 
@@ -448,7 +451,6 @@ Review Details, Declaration and Submission Registration Form
                 } else {
                     name.value = value
                 }
-
 
                 if (name.name === "experience") {
 
@@ -472,9 +474,10 @@ Review Details, Declaration and Submission Registration Form
 
                 }
 
-        photoName = "./images/" + "dkit.jpg"
-        document.getElementById("photoPreview").src = photoName;
- 
+                photoName = "./images/" + "dkit.jpg"
+                document.getElementById("photoPreview").src = photoName;
+                document.getElementById("badgeColor").style.backgroundColor = savedBadgeColor;
+
             })
         })
 
