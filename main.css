@@ -100,6 +100,12 @@ h1 {
     height : 20px;
 }
 
+/* registration */
+.optional {
+    color:#2c8fff;
+}
+
+
 /* review */
 .reviewBox {
     margin-bottom: 80px;

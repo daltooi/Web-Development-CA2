@@ -201,13 +201,13 @@ Attendance Registration Form
 
         let params = new URLSearchParams(document.location.search);
         //set personal details data
-        document.getElementById("hidden-forename").value = params.get("forename") || "";
-        document.getElementById("hidden-surname").value = params.get("surname") || "";
-        document.getElementById("hidden-email").value = params.get("email") || "";
-        document.getElementById("hidden-phone").value = params.get("phone") || "";
-        document.getElementById("hidden-dob").value = params.get("dob") || "";
-        document.getElementById("hidden-portfolio").value = params.get("portfolio") || "";
-        document.getElementById("hidden-nationality").value = params.get("nationality") || "";
+        document.getElementById("hidden-forename").value = params.get("forename");
+        document.getElementById("hidden-surname").value = params.get("surname");
+        document.getElementById("hidden-email").value = params.get("email");
+        document.getElementById("hidden-phone").value = params.get("phone");
+        document.getElementById("hidden-dob").value = params.get("dob");
+        document.getElementById("hidden-portfolio").value = params.get("portfolio");
+        document.getElementById("hidden-nationality").value = params.get("nationality");
 
         // range slider code
         const rangeSlider = document.getElementById("experience");

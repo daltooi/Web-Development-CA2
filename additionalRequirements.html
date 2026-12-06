@@ -21,52 +21,52 @@ Additional Requirements for Physical Attendees Registration Form
         </div>
         <h1>Additional Requirements for Physical Attendees Registration</h1>
 
-        <form action="review.html" method="get">
+        <form action="review.html" method="get" novalidate onsubmit="return isFormValid()">
 
             <div class="form-input">
                 <label>Passport Number: </label>
-                <input type="text" name="passport" id="passort">
+                <input type="text" name="passport" id="passport">
+                <label id="passportErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
                 <label for="photo">Photo: </label>
-                <input type="file" id="photo" name="photo" for="photo" onchange="loadPhoto()">
+                <input type="file" id="photo" name="photo" onchange="loadPhoto()">
             </div>
             <img id="photoPreview" src="">
+
             <div class="form-input">
                 <label>Dietry Requirements: </label>
-                <select name="dietryRequirements">
-                    <option disabled="" selected="">select Type</option>
+                <select name="dietryRequirements" id="dietryReq">
+                    <option disabled="" selected="">Select Type</option>
                     <option value="none">None</option>
                     <option value="vegetarian">Vegetarian</option>
                     <option value="vegan">Vegan</option>
                     <option value="other">Other</option>
                 </select>
+                <label id="dietryReqErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
+                <label class="optional">(optional)</label>
                 <label>Accessibility Requirements: </label>
                 <input type="text" name="accessReq" id="accessReq">
+                <label id="accessReqErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
+                <label class="optional">(optional)</label>
                 <label>Additional Comments: </label>
                 <input type="textarea" name="addComments" id="addComments">
+                <label id="addCommentsErrorMessage" class="error"></label>
             </div>
 
             <div class="form-input">
+                <label class="optional">(optional)</label>
                 <label>Badge color: </label>
                 <input type="color" name="badgeColor" id="idColor">
             </div>
 
-            <script>
-                function loadPhoto() {
-                    input = document.getElementById("photo");
-                    photoName = "./images/" + input.files[0].name
-                    document.getElementById("photoPreview").src = photoName;
-
-                }
-            </script>
 
             <input id="submit" type="submit" value="Continue">
 
@@ -92,34 +92,38 @@ Additional Requirements for Physical Attendees Registration Form
 
     <script>
         function loadPhoto() {
-            input = document.getElementById("photo");
-            photoName = "./images/" + input.files[0].name
-            document.getElementById("photoPreview").src = photoName;
-
+            const input = document.getElementById("photo");
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    document.getElementById("photoPreview").src = e.target.result;
+                    sessionStorage.setItem("uploadedPhoto", e.target.result);
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
         }
 
 
-    
         let params = new URLSearchParams(document.location.search)
 
         //set attendance data
-        document.getElementById("hidden-attendanceType").value = params.get("attendanceType") || "";
-        document.getElementById("hidden-arrivalDate").value = params.get("arrivalDate") || "";
-        document.getElementById("hidden-arrivalTime").value = params.get("arrivalTime") || "";
-        document.getElementById("hidden-experience").value = params.get("experience") || "";
+        document.getElementById("hidden-attendanceType").value = params.get("attendanceType");
+        document.getElementById("hidden-arrivalDate").value = params.get("arrivalDate");
+        document.getElementById("hidden-arrivalTime").value = params.get("arrivalTime");
+        document.getElementById("hidden-experience").value = params.get("experience");
         //set personal details data
-        document.getElementById("hidden-forename").value = params.get("forename") || "";
-        document.getElementById("hidden-surname").value = params.get("surname") || "";
-        document.getElementById("hidden-email").value = params.get("email") || "";
-        document.getElementById("hidden-phone").value = params.get("phone") || "";
-        document.getElementById("hidden-dob").value = params.get("dob") || "";
-        document.getElementById("hidden-portfolio").value = params.get("portfolio") || "";
-        document.getElementById("hidden-nationality").value = params.get("nationality") || "";
+        document.getElementById("hidden-forename").value = params.get("forename");
+        document.getElementById("hidden-surname").value = params.get("surname");
+        document.getElementById("hidden-email").value = params.get("email");
+        document.getElementById("hidden-phone").value = params.get("phone");
+        document.getElementById("hidden-dob").value = params.get("dob");
+        document.getElementById("hidden-portfolio").value = params.get("portfolio");
+        document.getElementById("hidden-nationality").value = params.get("nationality");
 
         // loop through all selected (checked) talks and create a hidden input for each to pass on
         let form = document.querySelector("form");
         let selectedTalks = params.getAll("talk");
-        
+
         selectedTalks.forEach(talk => {
             let hiddenInput = document.createElement("input");
             hiddenInput.type = "hidden";
@@ -127,6 +131,62 @@ Additional Requirements for Physical Attendees Registration Form
             hiddenInput.value = talk;
             form.appendChild(hiddenInput);
         });
+
+
+        function isPassportValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("passport").value.length === 0) {
+                elementIsValid = false
+                errorMessage += "Please enter your passport number."
+            }
+            else if (!document.getElementById("passport").value.match(/^[A-Za-z0-9]{6,9}$/)) {
+                elementIsValid = false
+                errorMessage += "Please enter a valid passport number."
+            }
+
+            document.getElementById("passportErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+        function isDietryReqValid() {
+            let elementIsValid = true
+            let errorMessage = ""
+
+            if (document.getElementById("dietryReq").value === "Select Type") {
+                elementIsValid = false
+                errorMessage += "Please enter your dietry requirements."
+            }
+
+            document.getElementById("dietryReqErrorMessage").innerHTML = errorMessage
+            return elementIsValid
+        }
+
+
+        passport.addEventListener("input", isPassportValid)
+        dietryReq.addEventListener("input", isDietryReqValid)
+
+
+
+
+
+
+        function isFormValid() {
+            let passportValid = isPassportValid()
+            let dietryReqValid = isDietryReqValid()
+
+
+            if (passportValid && dietryReqValid) {
+                return true
+            }
+            else {
+                return false
+            }
+        }
+
+
+
 
     </script>
 </body>
