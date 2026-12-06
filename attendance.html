@@ -59,35 +59,35 @@ Attendance Registration Form
 
 
                     <input type="checkbox" name="talk" value="webdev">
-                    <label>Web Development:</label>
+                    <label>Web Development</label>
 
 
                     <input type="checkbox" name="talk" value="cybersec">
-                    <label>Cyber Security:</label>
+                    <label>Cyber Security</label>
 
 
                     <input type="checkbox" name="talk" value="mobiledev">
-                    <label>Mobile Application Development:</label>
+                    <label>Mobile Application Development</label>
 
 
                     <input type="checkbox" name="talk" value="ai">
-                    <label>Artificial Intelligence:</label>
+                    <label>Artificial Intelligence</label>
 
 
                     <input type="checkbox" name="talk" value="gamesdev">
-                    <label>Computer Games Development:</label>
+                    <label>Computer Games Development</label>
 
 
                     <input type="checkbox" name="talk" value="datasci">
-                    <label>Data Science:</label>
+                    <label>Data Science</label>
 
 
                     <input type="checkbox" name="talk" value="cloudcomp">
-                    <label>Cloud Computing:</label>
+                    <label>Cloud Computing</label>
 
 
                     <input type="checkbox" name="talk" value="internet">
-                    <label>Internet of Things:</label>
+                    <label>Internet of Things</label>
 
                 </div>
                 <label id="talksErrorMessage" class="error"></label>
@@ -102,10 +102,10 @@ Attendance Registration Form
                     <input type="range" id="experience" name="experience" class="slider" min="-1" max="10" value="-1">
                 </div>
                 <label name="experienceText" id="textDisplay">Select a value.</label>
-                <label id="experienceErrorMessage" class="error"></label>
 
             </div>
-
+            <label id="experienceErrorMessage" class="error"></label>
+        
             <input id="submit" type="submit" value="Continue">
 
             <!--hidden personal details data-->
@@ -171,7 +171,7 @@ Attendance Registration Form
 
             if (document.getElementById("experience").value === "-1") {
                 elementIsValid = false
-                errorMessage += "Please enter your previous experience."
+                errorMessage += "Enter your experience level."
             }
 
             document.getElementById("experienceErrorMessage").innerHTML = errorMessage

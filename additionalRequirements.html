@@ -34,7 +34,8 @@ Additional Requirements for Physical Attendees Registration Form
             </div>
 
             <div class="form-input">
-
+                
+                <label class="optional">(optional)</label>
                 <label for="photo">Photo: </label>
                 <input type="file" id="photo" name="photo" onchange="loadPhoto()" accept="image">
 
@@ -103,14 +104,22 @@ Additional Requirements for Physical Attendees Registration Form
 
     </div>
 
-    <script>
+    <script>  
+        let params = new URLSearchParams(document.location.search)
+        let parames = new URLSearchParams(window.location.search);
+    
+    // If the user did not select physical attendance, skip straight to the review page
+    if (parames.get("attendanceType") !== "physical") {
+        window.location.replace("review.html" + window.location.search);
+    }
+
         function loadPhoto() {
             input = document.getElementById("photo");
             photoName = "./images/" + input.files[0].name
             document.getElementById("photoPreview").src = photoName;
         }
 
-        let params = new URLSearchParams(document.location.search)
+        
 
         //set attendance data
         document.getElementById("hidden-attendanceType").value = params.get("attendanceType");

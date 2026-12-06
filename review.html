@@ -310,36 +310,36 @@ Review Details, Declaration and Submission Registration Form
 
                     <div class="select_container">
 
-                        <input type="checkbox" name="talk" value="webdev">
-                        <label>Web Development:</label>
+                        <input type="checkbox" name="talk" value="webdev" disabled>
+                        <label>Web Development</label>
 
 
-                        <input type="checkbox" name="talk" value="cybersec">
-                        <label>Cyber Security:</label>
+                        <input type="checkbox" name="talk" value="cybersec" disabled>
+                        <label>Cyber Security</label>
 
 
-                        <input type="checkbox" name="talk" value="mobiledev">
-                        <label>Mobile Application Development:</label>
+                        <input type="checkbox" name="talk" value="mobiledev" disabled>
+                        <label>Mobile Application Development</label>
 
 
-                        <input type="checkbox" name="talk" value="ai">
-                        <label>Artificial Intelligence:</label>
+                        <input type="checkbox" name="talk" value="ai" disabled>
+                        <label>Artificial Intelligence</label>
 
 
-                        <input type="checkbox" name="talk" value="gamesdev">
-                        <label>Computer Games Development:</label>
+                        <input type="checkbox" name="talk" value="gamesdev" disabled>
+                        <label>Computer Games Development</label>
 
 
-                        <input type="checkbox" name="talk" value="datasci">
-                        <label>Data Science:</label>
+                        <input type="checkbox" name="talk" value="datasci" disabled>
+                        <label>Data Science</label>
 
 
-                        <input type="checkbox" name="talk" value="cloudcomp">
-                        <label>Cloud Computing:</label>
+                        <input type="checkbox" name="talk" value="cloudcomp" disabled>
+                        <label>Cloud Computing</label>
 
 
-                        <input type="checkbox" name="talk" value="internet">
-                        <label>Internet of Things:</label>
+                        <input type="checkbox" name="talk" value="internet" disabled>
+                        <label>Internet of Things</label>
 
                     </div>
 
@@ -350,7 +350,8 @@ Review Details, Declaration and Submission Registration Form
                     <label>Previous Experience</label>
                     <div class="value-display" id="valueDisplay">0</div>
                     <div class="slider-container">
-                        <input type="range" id="rangeSlider" name="experience" class="slider" min="0" max="10" value="0">
+                        <input type="range" id="rangeSlider" name="experience" class="slider" min="0" max="10" value="0"
+                            disabled>
                     </div>
                     <label name="experienceText" id="textDisplay">Complete Beginner</label>
 
@@ -358,7 +359,7 @@ Review Details, Declaration and Submission Registration Form
 
             </div>
 
-            <div class="reviewBox">
+            <div class="reviewBox" id="physicalAttendance">
 
                 <h2>Additional Requirements for Physical Attendees Registration</h2>
 
@@ -410,13 +411,13 @@ Review Details, Declaration and Submission Registration Form
 
                 <div class="review_container">
                     <input type="checkbox" required id="check2" name="check2">
-                    <label>I accept the the conference’s registration terms and conditions.</label>
+                    <label>I accept the conference’s registration terms and conditions.</label>
                     <label id="check2ErrorMessage" class="error"></label>
                 </div>
 
                 <div class="review_container">
                     <input type="checkbox" id="check3" name="check3">
-                    <label>I allow additional information about future confrences to be sent to me.</label>
+                    <label>I allow additional information about future conferences to be sent to me.</label>
                 </div>
 
                 <button id="dialogButton" type="button">Submit</button>
@@ -434,6 +435,14 @@ Review Details, Declaration and Submission Registration Form
     </div>
 
     <script>
+        let params = new URLSearchParams(window.location.search)
+
+        let attendance = params.get("attendanceType")
+        let physicalAttendance = document.getElementById("physicalAttendance");
+        if (attendance !== "physical"){
+            physicalAttendance.style.display = "none"
+
+        }
         //dialog
         let dialog = document.getElementById("dialog")
         let dialogButton = document.getElementById("dialogButton")
@@ -451,23 +460,15 @@ Review Details, Declaration and Submission Registration Form
         });
 
         //fill review textboxes
-        let params = new URLSearchParams(window.location.search)
+        
 
         params.forEach((value, key) => {
+            if (key === "talk") return;
 
             let names = document.querySelectorAll(`[name="${key}"]`)
 
             names.forEach((name) => {
-                if (name.type === "checkbox") {
-                    if (name.value === value) {
-                        name.checked = true
-                    } else {
-                        name.type = "hidden"
-                        name.nextElementSibling.style.display = "none";
-                    }
-                } else {
-                    name.value = value
-                }
+                name.value = value
 
                 if (name.name === "experience") {
 
@@ -492,10 +493,28 @@ Review Details, Declaration and Submission Registration Form
             })
         })
 
+        // talks display
+        let selectedTalks = params.getAll("talk");
+        document.querySelectorAll('input[name="talk"]').forEach((checkbox) => {
+            if (selectedTalks.includes(checkbox.value)) {
+                checkbox.checked = true;
+            } else {
+                checkbox.style.display = "none";
+                checkbox.nextElementSibling.style.display = "none";
+            }
+        });
+
         // photo display
         let photoName = params.get("photo");
-        photoName = "./images/" + photoName
-        document.getElementById("photoPreview").src = photoName;
+        let photoPreview = document.getElementById("photoPreview");
+        if (photoName && photoName.trim() !== "") {
+            photoName = "./images/" + photoName
+            document.getElementById("photoPreview").src = photoName;
+        }
+
+        else {
+            photoPreview.style.display = "none"
+        }
 
         // badge color display
         let badgeColor = params.get("badgeColor");
@@ -505,9 +524,6 @@ Review Details, Declaration and Submission Registration Form
 
             // 2. Put the value into your hidden input so it submits to finalForm.html
             document.getElementById("badgeColorInput").value = badgeColor;
-        }
-        else if (badgeColor === "") {
-
         }
 
         //submit checkboxes
